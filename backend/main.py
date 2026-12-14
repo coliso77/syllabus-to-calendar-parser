@@ -1,5 +1,5 @@
 from fastapi import FastAPI, UploadFile, HTTPException
-from services.pdf_to_text import pdf_to_text
+from services.pdf_to_text import pdf_to_text, PDFCorrupted, PDFEmpty, PDFPasswordProtected
 
 app = FastAPI()
 
@@ -16,6 +16,14 @@ def parse(file: UploadFile):
     if contents[:5] != b"%PDF-":
         raise HTTPException(status_code=415, detail="File is not a valid pdf")
 
-    syllabi_texts = pdf_to_text(contents)
+    try:
+        syllabi_texts = pdf_to_text(contents)
+    except PDFCorrupted:
+        raise HTTPException(status_code=422, detail="File corrupted")
+    except PDFPasswordProtected:
+        raise HTTPException(status_code=422, detail="PDF is password protected")
+    except PDFEmpty:
+        raise HTTPException(status_code=422, detail="PDF is empty")
+   
 
     return syllabi_texts
