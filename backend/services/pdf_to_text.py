@@ -2,30 +2,20 @@ import pymupdf
 
 class PDFException(Exception):
     """raise for pdf extraction errors"""
-    pass
-
-class PDFPasswordProtected(PDFException):
-    """raise for pdfs that are password protected"""
-    pass
-
-class PDFEmpty(PDFException):
-    """raise for pdfs without content"""
-    pass
-
-class PDFCorrupted(PDFException):
-    """raise for corrupted pdf files"""
-    pass
+    def __init__(self, message:str, reason: str):
+        super().__init__(message)
+        self.reason = reason
 
 def pdf_to_text(file):
     try:
         with pymupdf.open(stream=file, filetype="pdf") as doc:
             # Check if file is password locked
             if doc.needs_pass:
-                raise PDFPasswordProtected
+                raise PDFException("PDF is password protected", reason="locked")
 
             # Check if pdf is empty
             if doc.page_count == 0:
-                raise PDFEmpty
+                raise PDFException("PDF is empty", reason="empty")
             
             pages = []
             for page in doc:
@@ -34,5 +24,5 @@ def pdf_to_text(file):
 
         return pages
     # Check for corrupted file
-    except pymupdf.FileDataError:
-        raise PDFCorrupted
+    except (pymupdf.FileDataError, RuntimeError):
+        raise PDFException("File corrupted", reason="corrupted")
