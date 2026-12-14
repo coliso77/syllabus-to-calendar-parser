@@ -18,7 +18,7 @@ def pdf_to_text(file):
                 raise PDFException("PDF is empty", reason="empty")
 
             # Check if pdf is scanned
-            if doc[0].get_text().strip() is None:
+            if not doc[0].get_text().strip():
                 raise PDFException("This looks like a scanned document, and OCR isn't supported yet. Consider uploading a tex-based document.", reason="scanned")
 
             pages = []
