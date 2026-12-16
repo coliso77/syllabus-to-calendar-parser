@@ -1,7 +1,7 @@
 from icalendar import Calendar, Event
 from datetime import datetime, timezone
 
-def json_to_ics(deadlines):
+def json_to_ics(deadlines) -> bytes:
     cal = Calendar()
     cal.add('prodid', '-//Syllabus Parser//Syllabus to ICS//EN')
     cal.add('version', '2.0')

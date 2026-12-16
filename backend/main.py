@@ -33,8 +33,6 @@ def parse(file: UploadFile):
         else:
             raise HTTPException(status_code=e.code, detail=e.message)
 
-    temp_file = extracted_syllabus
-
     return extracted_syllabus
 
 @app.post("/download")
