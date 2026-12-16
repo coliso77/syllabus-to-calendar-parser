@@ -26,8 +26,10 @@ def parse(file: UploadFile):
 
     try:
         extracted_syllabus = extract_syllabus(syllabi_texts)
-    except errors.ServerError as e:
+    except (errors.ClientError, errors.ServerError, errors.APIError) as e:
         if e.code == 503:
             extracted_syllabus = extract_syllabus(syllabi_texts)
+        else:
+            raise HTTPException(status_code=e.code, detail=e.message)
 
     return extracted_syllabus
