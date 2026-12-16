@@ -1,0 +1,30 @@
+import os
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+from schemas import Syllabus
+
+load_dotenv()
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+def _call_llm(syllabus_contents: str):
+    syllabus = f"Academic term: {"Fall 2026"}\n\n<syllabus>\n{syllabus_contents}\n</syllabus>"
+
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=syllabus,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=Syllabus,
+            temperature=0,
+        ),
+    )
+
+    return response.parsed
+
+def extract_syllabus(syllabus_pages: list[str]):
+    syllabus_contents = "\n".join(syllabus_pages)
+
+    response = _call_llm(syllabus_contents)
+
+    return response

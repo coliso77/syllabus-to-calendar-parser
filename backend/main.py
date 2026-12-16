@@ -1,11 +1,13 @@
 from fastapi import FastAPI, UploadFile, HTTPException
 from services.pdf_to_text import pdf_to_text, PDFException
+from services.extractor import extract_syllabus
+from schemas import Syllabus
 
 app = FastAPI()
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
 
-@app.post("/parse")
+@app.post("/parse", response_model=Syllabus)
 def parse(file: UploadFile):
     # Check if file is too large and limit upload size to MAX_FILE_SIZE
     contents = file.file.read(MAX_FILE_SIZE + 1)
@@ -21,4 +23,4 @@ def parse(file: UploadFile):
     except PDFException as e:
         raise HTTPException(status_code=422, detail=str(e))
 
-    return syllabi_texts
+    return extract_syllabus(syllabi_texts)
