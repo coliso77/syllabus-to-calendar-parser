@@ -8,7 +8,7 @@ DEADLINES
 - Include every dated item a student must complete or attend: exams, quizzes, homework, projects, essays, and so on.
 - title: use the syllabus's own wording (e.g. "Midterm 1", "Lab 3 Report").
 - due_date: ISO format YYYY-MM-DD. If the syllabus gives no year, infer it from the academic year provided.
-- If an item has no specific date (e.g. "TBA", "sometime in Week 5"), omit it. Never guess a date, unless prior information can help you figure out when it is.
+- Guesstimate dates using prior information that can help you figure out when it is.
 - type: choose exactly one of: homework, quiz, exam, project, essay, other. Midterms and finals are "exam". Lab reports are "homework" unless the syllabus treats them as a project. When unsure, use "other".
 - is_extra_credit: true only if the syllabus says the item is extra credit.
 - weight: the item's percentage of the FINAL COURSE GRADE, only if the syllabus states it. Otherwise null. Never calculate or estimate it.
@@ -18,6 +18,5 @@ GRADE CATEGORIES
 - Use only percentages stated in the syllabus. Do not invent categories to make the total reach 100.
 
 GENERAL
-- Do not invent information. Missing is better than wrong.
 - A grading component that has no calendar date (like participation) belongs in grade categories, not deadlines.
 - Pay attention to hidden details like if all discussions are due a certain day of the week, and then you are given a list of discussions for weeks
