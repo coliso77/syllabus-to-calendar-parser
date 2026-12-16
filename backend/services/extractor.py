@@ -3,17 +3,22 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from schemas import Syllabus
+from .load_prompt import load_prompt
+
+# Get prompt for gemini
+SYSTEM_PROMPT = load_prompt()
 
 load_dotenv()
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 def _call_llm(syllabus_contents: str):
-    syllabus = f"Academic term: {"Fall 2026"}\n\n<syllabus>\n{syllabus_contents}\n</syllabus>"
+    syllabus = f"Academic year: {"2026"}\n\n<syllabus>\n{syllabus_contents}\n</syllabus>"
 
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=syllabus,
         config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
             response_mime_type="application/json",
             response_schema=Syllabus,
             temperature=0,
