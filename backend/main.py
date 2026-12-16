@@ -1,7 +1,8 @@
-from fastapi import FastAPI, UploadFile, HTTPException
+from fastapi import FastAPI, UploadFile, HTTPException, Response
 from services.pdf_to_text import pdf_to_text, PDFException
 from services.extractor import extract_syllabus
-from schemas import Syllabus
+from services.json_to_ics import json_to_ics
+from schemas import Syllabus,  Deadline
 from google.genai import errors
 
 app = FastAPI()
@@ -20,16 +21,34 @@ def parse(file: UploadFile):
         raise HTTPException(status_code=415, detail="File is not a valid pdf")
 
     try:
-        syllabi_texts = pdf_to_text(contents)
+        syllabus_texts = pdf_to_text(contents)
     except PDFException as e:
         raise HTTPException(status_code=422, detail=str(e))
 
     try:
-        extracted_syllabus = extract_syllabus(syllabi_texts)
+        extracted_syllabus = extract_syllabus(syllabus_texts)
     except (errors.ClientError, errors.ServerError, errors.APIError) as e:
         if e.code == 503:
-            extracted_syllabus = extract_syllabus(syllabi_texts)
+            extracted_syllabus = extract_syllabus(syllabus_texts)
         else:
             raise HTTPException(status_code=e.code, detail=e.message)
 
+    temp_file = extracted_syllabus
+
     return extracted_syllabus
+
+@app.post("/download")
+def export_ics(deadlines: list[Deadline]):
+    if deadlines is None or len(deadlines) == 0:
+        raise HTTPException(status_code=404, detail="File not found, upload a syllabus first")
+
+    calendar = json_to_ics(deadlines)
+
+    return Response(
+        content=calendar,
+        media_type="text/calendar",
+        headers={
+            "Content-Disposition": 'attachment; filename="deadlines.ics"'
+        }
+    )
+    
