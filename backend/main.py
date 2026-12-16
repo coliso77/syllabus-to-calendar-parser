@@ -2,6 +2,7 @@ from fastapi import FastAPI, UploadFile, HTTPException
 from services.pdf_to_text import pdf_to_text, PDFException
 from services.extractor import extract_syllabus
 from schemas import Syllabus
+from google.genai import errors
 
 app = FastAPI()
 
@@ -23,4 +24,10 @@ def parse(file: UploadFile):
     except PDFException as e:
         raise HTTPException(status_code=422, detail=str(e))
 
-    return extract_syllabus(syllabi_texts)
+    try:
+        extracted_syllabus = extract_syllabus(syllabi_texts)
+    except errors.ServerError as e:
+        if e.code == 503:
+            extracted_syllabus = extract_syllabus(syllabi_texts)
+
+    return extracted_syllabus
