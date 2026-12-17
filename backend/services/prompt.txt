@@ -13,10 +13,6 @@ DEADLINES
 - is_extra_credit: true only if the syllabus says the item is extra credit.
 - weight: the item's percentage of the FINAL COURSE GRADE, only if the syllabus states it. Otherwise null. Never calculate or estimate it.
 
-GRADE CATEGORIES
-- List each grading component and its percentage of the final grade (e.g. Homework 30, Exams 40).
-- Use only percentages stated in the syllabus. Do not invent categories to make the total reach 100.
-
 GENERAL
 - A grading component that has no calendar date (like participation) belongs in grade categories, not deadlines.
 - Pay attention to hidden details like if all discussions are due a certain day of the week, and then you are given a list of discussions for weeks

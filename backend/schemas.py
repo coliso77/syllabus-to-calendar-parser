@@ -9,10 +9,5 @@ class Deadline(BaseModel):
     is_extra_credit: bool = False
     weight: float = Field(default=None, ge=0, le=100)
 
-class GradeCategory(BaseModel):
-    name: str = Field(min_length=1)
-    percent: float = Field(ge=0, le=100)
-
 class Syllabus(BaseModel):
     deadlines: list[Deadline]
-    grade_categories: list[GradeCategory]
