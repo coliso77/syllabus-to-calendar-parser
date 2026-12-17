@@ -1,4 +1,5 @@
 from fastapi import FastAPI, UploadFile, HTTPException, Response
+from fastapi.middleware.cors import CORSMiddleware
 from services.pdf_to_text import pdf_to_text, PDFException
 from services.extractor import extract_syllabus
 from services.json_to_ics import json_to_ics
@@ -6,6 +7,13 @@ from schemas import Syllabus,  Deadline
 from google.genai import errors
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["POST"],
+    allow_headers=["*"],
+)
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
 
