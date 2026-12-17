@@ -1,27 +1,26 @@
 "use client"
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 interface Syllabus {
   deadlines: unknown[]
 }
 
 export default function Home() {
-  const [file, setFile] = useState<File | null>(null);
   const [syllabus, setSyllabus] = useState<Syllabus | null>(null);
   const [loading, setLoading] = useState<null | "uploading" | "downloading">(null);
   const [error, setError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleUpload = async (e: React.SubmitEvent) => {
-    e.preventDefault();
-    if (!file) return;
+  const handleUpload = async (selectedFile: File) => {
+    if (!selectedFile) return;
 
     setLoading("uploading");
     setError(null);
 
     try {
       const formData = new FormData();
-      formData.append("file", file)
+      formData.append("file", selectedFile)
 
       const response = await fetch("http://localhost:8000/parse", {
         method: "POST",
@@ -29,16 +28,16 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        const errData = await response.json().catch(() => null);
-        throw new Error(errData?.detail || "Failed to upload file");
+        throw new Error("Failed to upload file, try again");
       }
 
       const info = await response.json();
       setSyllabus(info);
+      console.log(info);
     } catch (err: any) {
-      setError(err.message || "Something went wrong")
+      setError(err.message || "Something went wrong");
     } finally {
-      setLoading(null)
+      setLoading(null);
     }
   };
 
@@ -57,8 +56,7 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        const errData = await response.json().catch(() => null);
-        throw new Error(errData?.detail || "Failed to upload file");
+        throw new Error("Failed to download file, try again");
       }
 
       const blob = await response.blob();
@@ -73,46 +71,60 @@ export default function Home() {
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch (err: any) {
-      setError(err.message || "Something went wrong")
+      setError(err.message || "Something went wrong");
     } finally {
-      setLoading(null)
+      setLoading(null);
     }
   };
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-8">
-      <div className="flex w-full max-w-md flex-col gap-4 rounded-lg border p-6 shadow-sm">
-        <h1 className="text-xl font-bold">Upload File</h1>
+      {/* Hidden file input: triggers upload immediately when a file is picked */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        onChange={(e) => {
+          const selected = e.target.files?.[0] || null;
+          if (selected) handleUpload(selected); // Immediately uploads in one step
+        }}
+        className="hidden"
+      />
 
-        <form onSubmit={handleUpload}>
-          <input
-            type="file"
-            onChange={(e) => setFile(e.target.files?.[0] || null)}
-            className="border p-2 rounded"
-            required
-          />
+      {/* Button row: starts centered with 1 button, slides left when `file` is set */}
+      <div className="flex items-center justify-center">
+        
+        {/* Upload Button */}
+        <button
+          type="button"
+          onClick={() => fileInputRef.current?.click()}
+          disabled={loading != null}
+          className="whitespace-nowrap rounded bg-blue-600 px-4 py-2 text-white transition-all duration-500 ease-out hover:bg-blue-700 disabled:bg-gray-400"
+        >
+          {loading == "uploading" ? "Uploading..." : "Upload"}
+        </button>
 
-          <button
-            type="submit"
-            disabled={!file || loading != null}
-            className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:bg-gray-400"
-          >
-            {loading == "uploading" ? "Uploading" : "Upload"}
-          </button>
-        </form>
+        {/* Download Form Wrapper: slides open once a file is uploaded */}
+        <div
+          className={`overflow-hidden transition-all duration-500 ease-out ${
+            syllabus && loading !== "uploading"
+              ? "ml-4 max-w-xs opacity-100"
+              : "ml-0 max-w-0 opacity-0 pointer-events-none"
+          }`}
+        >
+          <form onSubmit={handleDownload}>
+            <button
+              type="submit"
+              disabled={!syllabus || loading != null}
+              className="whitespace-nowrap rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:bg-gray-400"
+            >
+              {loading == "downloading" ? "Downloading..." : "Download"}
+            </button>
+          </form>
+        </div>
 
-        <form onSubmit={handleDownload}>
-          <button
-            type="submit"
-            disabled={!file || loading != null}
-            className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:bg-gray-400"
-          >
-            {loading == "downloading" ? "Downloading" : "Download"}
-          </button>
-        </form>
-
-        {error && <p className="text-sm text-red-600">{error}</p>}
       </div>
+
+      {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
     </main>
   );
 }
