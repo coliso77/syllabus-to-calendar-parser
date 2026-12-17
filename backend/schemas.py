@@ -10,4 +10,4 @@ class Deadline(BaseModel):
     weight: float = Field(default=None, ge=0, le=100)
 
 class Syllabus(BaseModel):
-    deadlines: list[Deadline]
+    deadlines: list[Deadline] = Field(min_length=1)
