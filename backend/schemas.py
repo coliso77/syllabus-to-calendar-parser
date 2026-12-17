@@ -7,7 +7,7 @@ class Deadline(BaseModel):
     due_date: Date
     type: Literal["homework", "quiz", "exam", "project", "essay", "other"]
     is_extra_credit: bool = False
-    weight: float = Field(default=None, ge=0, le=100)
+    weight: float = Field(default=0, ge=0, le=100)
 
 class Syllabus(BaseModel):
     deadlines: list[Deadline] = Field(min_length=1)

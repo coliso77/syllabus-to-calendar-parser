@@ -12,7 +12,7 @@ DEADLINE
     - If an assignment is listed as for a certain week. Put the due date as being Friday of that week.
 - type: choose exactly one of: homework, quiz, exam, project, essay, other. Midterms and finals are "exam". Lab reports are "homework" unless the syllabus treats them as a project. When unsure, use "other".
 - is_extra_credit: true only if the syllabus says the item is extra credit.
-- weight: the item's percentage of the FINAL COURSE GRADE, only if the syllabus states it. Otherwise null. Never calculate or estimate it.
+- weight: the item's percentage of the FINAL COURSE GRADE, only if the syllabus states it. Otherwise 0. Never calculate or estimate it.
 
 IMPORTANT
 If given a table with dates and assignments and it's not explicit about the due_date. Add the DEADLINE and put the DUE_DATE as the last day of the week.
