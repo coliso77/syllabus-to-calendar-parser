@@ -4,6 +4,7 @@ import { useState } from "react";
 
 export default function Home() {
   const [syllabus, setSyllabus] = useState<File | null>(null);
+  const [deadlines, setDeadlines] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -14,20 +15,27 @@ export default function Home() {
     setLoading(true);
     setError(null);
 
-    const formData = new FormData();
-    formData.append("file", syllabus)
+    try {
+      const formData = new FormData();
+      formData.append("file", syllabus)
 
-    const response = await fetch("http://localhost:8000/parse", {
-      method: "POST",
-      body: formData,
-    });
+      const response = await fetch("http://localhost:8000/parse", {
+        method: "POST",
+        body: formData,
+      });
 
-    if (!response.ok) {
-      const errData = await response.json().catch(() => null);
-      throw new Error(errData.detail || "Failed to upload file");
+      if (!response.ok) {
+        const errData = await response.json().catch(() => null);
+        throw new Error(errData.detail || "Failed to upload file");
+      }
+
+      const info = await response.json();
+      setDeadlines(info);
+    } catch (err: any) {
+      setError(err.message || "Something went wrong")
+    } finally {
+      setLoading(false)
     }
-
-    setLoading(false)
   };
 
   return (
