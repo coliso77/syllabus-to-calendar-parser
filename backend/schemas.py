@@ -8,4 +8,4 @@ class Deadline(BaseModel):
     description: str = Field(min_length=10, max_length=200)
 
 class Syllabus(BaseModel):
-    deadlines: list[Deadline] = Field(min_length=1)
+    deadlines: list[Deadline]

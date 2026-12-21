@@ -22,11 +22,11 @@ def parse(file: UploadFile):
     # Check if file is too large and limit upload size to MAX_FILE_SIZE
     contents = file.file.read(MAX_FILE_SIZE + 1)
     if len(contents) > MAX_FILE_SIZE:
-        raise HTTPException(status_code=413, detail="File too large")
+        raise HTTPException(status_code=413, detail="File too large, upload a smaller file.")
 
     # Check to see if it's a real PDF file
     if contents[:5] != b"%PDF-":
-        raise HTTPException(status_code=415, detail="File is not a valid pdf")
+        raise HTTPException(status_code=415, detail="File is not a valid pdf, upload another syllabus.")
 
     try:
         syllabus_texts = pdf_to_text(contents)
@@ -41,12 +41,15 @@ def parse(file: UploadFile):
         else:
             raise HTTPException(status_code=e.code, detail=e.message)
 
+    if len(extracted_syllabus.deadlines) == 0:
+        raise HTTPException(status_code=404, detail="No deadlines found in syllabus! Try again or submit another syllabus.")
+
     return extracted_syllabus
 
 @app.post("/download")
 def export_ics(deadlines: list[Deadline]):
     if deadlines is None or len(deadlines) == 0:
-        raise HTTPException(status_code=404, detail="File not found, upload a syllabus first")
+        raise HTTPException(status_code=404, detail="No deadlines found in syllabus! Try again or submit another syllabus.")
 
     calendar = json_to_ics(deadlines)
 

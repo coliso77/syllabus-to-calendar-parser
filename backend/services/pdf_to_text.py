@@ -11,15 +11,15 @@ def pdf_to_text(file):
         with pymupdf.open(stream=file, filetype="pdf") as doc:
             # Check if file is password locked
             if doc.needs_pass:
-                raise PDFException("PDF is password protected", reason="locked")
+                raise PDFException("PDF is password protected, try again with a new syllabus.", reason="locked")
 
             # Check if pdf is empty
             if doc.page_count == 0:
-                raise PDFException("PDF is empty", reason="empty")
+                raise PDFException("PDF is empty, upload a valid syllabus.", reason="empty")
 
             # Check if pdf is scanned
             if not doc[0].get_text().strip():
-                raise PDFException("This looks like a scanned document, and OCR isn't supported yet. Consider uploading a tex-based document.", reason="scanned")
+                raise PDFException("This looks like a scanned document, and OCR isn't supported yet. Try again with a text-based pdf.", reason="scanned")
 
             pages = []
             for page in doc:
