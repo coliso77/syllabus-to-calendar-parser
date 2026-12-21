@@ -5,17 +5,26 @@ from services.extractor import extract_syllabus
 from services.json_to_ics import json_to_ics
 from schemas import Syllabus,  Deadline
 from google.genai import errors
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = FastAPI()
+origins = os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=origins,
     allow_methods=["POST"],
     allow_headers=["*"],
 )
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 @app.post("/parse", response_model=Syllabus)
 def parse(file: UploadFile):
@@ -42,14 +51,14 @@ def parse(file: UploadFile):
             raise HTTPException(status_code=e.code, detail=e.message)
 
     if len(extracted_syllabus.deadlines) == 0:
-        raise HTTPException(status_code=404, detail="No deadlines found in syllabus! Try again or submit another syllabus.")
+        raise HTTPException(status_code=404, detail="No deadlines found in syllabus, try again or submit another syllabus")
 
     return extracted_syllabus
 
 @app.post("/download")
 def export_ics(deadlines: list[Deadline]):
     if deadlines is None or len(deadlines) == 0:
-        raise HTTPException(status_code=404, detail="No deadlines found in syllabus! Try again or submit another syllabus.")
+        raise HTTPException(status_code=404, detail="No deadlines found in syllabus, try again or submit another syllabus")
 
     calendar = json_to_ics(deadlines)
 

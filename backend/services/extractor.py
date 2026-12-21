@@ -10,6 +10,7 @@ SYSTEM_PROMPT = load_prompt()
 
 load_dotenv()
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 def _call_llm(syllabus_contents: str):
     syllabus = f"<syllabus>\n{syllabus_contents}\n</syllabus>"
