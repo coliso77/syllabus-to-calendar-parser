@@ -12,22 +12,8 @@ def json_to_ics(deadlines) -> bytes:
         event.add("dtstamp", datetime.now(timezone.utc))
         event.add("summary", item.title)
         event.add("dtstart", item.due_date)
-        event.add("description", generate_description(item))
+        event.add("description", item.description)
 
         cal.add_component(event)
 
     return cal.to_ical()
-
-def generate_description(item):
-    description = ""
-
-    if item.is_extra_credit:
-        description += "Extra Credit "
-
-    type = item.type.capitalize()
-    description += type
-
-    if item.weight > 0:
-        description += f" worth {item.weight}%"
-
-    return description

@@ -12,7 +12,7 @@ load_dotenv()
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 def _call_llm(syllabus_contents: str):
-    syllabus = f"Academic year: {"2026"}\n\n<syllabus>\n{syllabus_contents}\n</syllabus>"
+    syllabus = f"<syllabus>\n{syllabus_contents}\n</syllabus>"
 
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",

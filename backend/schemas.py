@@ -5,9 +5,7 @@ from pydantic import BaseModel, Field
 class Deadline(BaseModel):
     title: str = Field(min_length=1)
     due_date: Date
-    type: Literal["homework", "quiz", "exam", "project", "essay", "other"]
-    is_extra_credit: bool = False
-    weight: float = Field(default=0, ge=0, le=100)
+    description: str = Field(min_length=10, max_length=200)
 
 class Syllabus(BaseModel):
     deadlines: list[Deadline] = Field(min_length=1)
