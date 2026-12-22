@@ -27,7 +27,10 @@ export default function Home() {
     setError(null);
 
     try {
-      const info = await parseSyllabus(selectedFile);
+      if (startDate === "") {
+        throw new Error("Class start date must be set")
+      }
+      const info = await parseSyllabus(selectedFile, startDate);
       setSyllabus(info);
       // Select all deadlines by default
       setSelectedIndices(new Set(info.deadlines.map((_, index) => index)));

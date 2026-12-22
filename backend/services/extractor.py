@@ -12,8 +12,8 @@ load_dotenv()
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
-def _call_llm(syllabus_contents: str):
-    syllabus = f"<syllabus>\n{syllabus_contents}\n</syllabus>"
+def _call_llm(syllabus_contents: str, start_date: str):
+    syllabus = f"Course starts: {start_date}\n<syllabus>\n{syllabus_contents}\n</syllabus>"
 
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
@@ -28,9 +28,7 @@ def _call_llm(syllabus_contents: str):
 
     return response.parsed
 
-def extract_syllabus(syllabus_pages: list[str]):
-    syllabus_contents = "\n".join(syllabus_pages)
-
-    response = _call_llm(syllabus_contents)
+def extract_syllabus(syllabus_text: str, start_date: str):
+    response = _call_llm(syllabus_text, start_date)
 
     return response

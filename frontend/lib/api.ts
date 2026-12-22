@@ -19,9 +19,10 @@ async function errorMessage(res: Response, fallback: string): Promise<string> {
   return fallback;
 }
 
-export async function parseSyllabus(file: File): Promise<Syllabus> {
+export async function parseSyllabus(file: File, startDate: string): Promise<Syllabus> {
   const formData = new FormData();
   formData.append("file", file);
+  formData.append("start_date", startDate)
 
   const res = await fetch(`${API_URL}/parse`, { method: "POST", body: formData });
   if (!res.ok) throw new Error(await errorMessage(res, "Failed to upload file, try again"));

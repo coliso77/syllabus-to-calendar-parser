@@ -1,4 +1,5 @@
 import pymupdf
+import pymupdf4llm
 
 class PDFException(Exception):
     """raise for pdf extraction errors"""
@@ -21,12 +22,9 @@ def pdf_to_text(file):
             if not doc[0].get_text().strip():
                 raise PDFException("This looks like a scanned document, and OCR isn't supported yet, try again with a text-based pdf", reason="scanned")
 
-            pages = []
-            for page in doc:
-                text = page.get_text()
-                pages.append(text)
-
-        return pages
+            text = pymupdf4llm.to_markdown(doc, use_ocr=False)
+        print(text)
+        return text
     # Check for corrupted file
     except (pymupdf.FileDataError, RuntimeError):
         raise PDFException("File corrupted, try again with another file", reason="corrupted")
