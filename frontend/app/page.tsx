@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import UploadButton from "@/components/UploadButton";
 import DownloadButton from "@/components/DownloadButton";
 import DeadlineList from "@/components/DeadlineList";
+import ClassStartSelector from "@/components/ClassStartSelector";
 import { parseSyllabus, downloadIcs } from "@/lib/api";
 import type { Syllabus, LoadingState } from "@/lib/types";
 
@@ -86,6 +87,8 @@ export default function Home() {
       <Header />
 
       <main className="my-8 flex flex-col items-center justify-center">
+        <ClassStartSelector />
+        
         <div className="flex items-center justify-center">
           <UploadButton loading={loading} onFileSelected={handleUpload} />
           <DownloadButton
