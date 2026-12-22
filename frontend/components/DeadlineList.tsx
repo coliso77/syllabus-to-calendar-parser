@@ -55,6 +55,7 @@ export default function DeadlineList({
                     {item.title}
                   </span>
                   <span className="text-xs text-gray-400">{item.due_date}</span>
+                  <span className="text-xs text-gray-100">{item.description}</span>
                 </div>
               </label>
             </li>
