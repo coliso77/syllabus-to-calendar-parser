@@ -2,6 +2,10 @@ import type { Deadline, Syllabus } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+if (typeof window !== "undefined") {
+  fetch(`${API_URL}/health`).catch(() => {});
+}
+
 async function errorMessage(res: Response, fallback: string): Promise<string> {
   try {
     const body = await res.json();
