@@ -15,6 +15,12 @@ export default function Home() {
   const [selectedIndices, setSelectedIndices] = useState<Set<number>>(new Set());
   const [loading, setLoading] = useState<LoadingState>(null);
   const [error, setError] = useState<string | null>(null);
+  const [startDate, setStartDate] = useState("");
+
+  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newDate = e.target.value;
+    setStartDate(newDate);
+  };
 
   const handleUpload = async (selectedFile: File) => {
     setLoading("uploading");
@@ -87,7 +93,10 @@ export default function Home() {
       <Header />
 
       <main className="my-8 flex flex-col items-center justify-center">
-        <ClassStartSelector />
+        <ClassStartSelector
+          value={startDate}
+          onChange={handleDateChange}
+        />
         
         <div className="flex items-center justify-center">
           <UploadButton loading={loading} onFileSelected={handleUpload} />
