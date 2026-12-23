@@ -1,15 +1,19 @@
 interface Props {
   onClick: () => void;
+  serverReady: boolean;
 }
 
 export default function SampleSelector({
   onClick,
+  serverReady,
 }: Props) {
   return (
     <form
-    onSubmit={(e) => {
-        e.preventDefault();
-        onClick();
+      onSubmit={(e) => {
+        if (serverReady) {
+          e.preventDefault();
+          onClick();
+        }
       }}
     >
       <button

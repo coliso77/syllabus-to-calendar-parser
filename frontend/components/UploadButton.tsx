@@ -6,9 +6,14 @@ import type { LoadingState } from "@/lib/types";
 interface Props {
   loading: LoadingState;
   onFileSelected: (file: File) => void;
+  serverReady: boolean;
 }
 
-export default function UploadButton({ loading, onFileSelected }: Props) {
+export default function UploadButton({
+  loading,
+  onFileSelected,
+  serverReady 
+}: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -18,6 +23,7 @@ export default function UploadButton({ loading, onFileSelected }: Props) {
         ref={fileInputRef}
         type="file"
         accept="application/pdf"
+        disabled={!serverReady}
         onChange={(e) => {
           const selected = e.target.files?.[0] || null;
           if (selected) onFileSelected(selected);

@@ -124,6 +124,8 @@ export default function Home() {
     <div className="flex min-h-screen flex-col justify-between p-8">
       <Header />
 
+      <ServerWaking isReady={isReady} />
+
       <main className="my-8 flex flex-col items-center justify-center">
         <ClassStartSelector
           value={startDate}
@@ -131,7 +133,7 @@ export default function Home() {
         />
         
         <div className="flex items-center justify-center">
-          <UploadButton loading={loading} onFileSelected={handleUpload} />
+          <UploadButton loading={loading} onFileSelected={handleUpload} serverReady={isReady}/>
           <DownloadButton
             visible={syllabus !== null && loading !== "uploading"}
             disabled={!syllabus || loading != null || selectedIndices.size === 0}
@@ -143,9 +145,7 @@ export default function Home() {
 
         <p className="text-sm text-gray-500">&lt;or&gt;</p>
 
-        <SampleSelector onClick={openSamplePopup}/>
-
-        <ServerWaking isReady={isReady} />
+        <SampleSelector onClick={openSamplePopup} serverReady={isReady}/>
 
         {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
 
