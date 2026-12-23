@@ -106,6 +106,20 @@ export default function Home() {
     setSampleSelectorOpen(false);
   };
 
+  const selectSampleSyllabus = (index: number) => {
+    setLoading("uploading");
+    setError(null);
+
+    setTimeout(() => {
+      console.log("This runs after 2 seconds");
+      const info = sampleSyllabi[index].data;
+      setSyllabus(info);
+      setSelectedIndices(new Set(info.deadlines.map((_, index) => index)));
+
+      setLoading(null);
+    }, 1400);
+  };
+
   return (
     <div className="flex min-h-screen flex-col justify-between p-8">
       <Header />
@@ -151,7 +165,7 @@ export default function Home() {
         isOpen={sampleSelectorOpen}
         onClose={closeSamplePopup}
         options={sampleSyllabi.map((syllabus) => syllabus.label)}
-        onSelect={function() {}}
+        onSelect={selectSampleSyllabus}
       />
     </div>
   );
