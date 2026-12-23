@@ -23,7 +23,7 @@ def pdf_to_text(file):
                 raise PDFException("This looks like a scanned document, and OCR isn't supported yet, try again with a text-based pdf", reason="scanned")
 
             text = pymupdf4llm.to_markdown(doc, use_ocr=False)
-        print(text)
+
         return text
     # Check for corrupted file
     except (pymupdf.FileDataError, RuntimeError):
