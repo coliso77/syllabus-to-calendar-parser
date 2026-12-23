@@ -1,0 +1,79 @@
+{
+  "deadlines": [
+    {
+      "title": "Week 1 Assignment",
+      "due_date": "2026-08-25",
+      "description": "End of Week 1 range (Aug 19-25): Introduction to Marine Biology overview and course expectations."
+    },
+    {
+      "title": "Week 2 Assignment",
+      "due_date": "2026-09-01",
+      "description": "End of Week 2 range (Aug 26-Sep 01): Ocean Geography and Chemistry interactive lecture."
+    },
+    {
+      "title": "Week 3 Assignment",
+      "due_date": "2026-09-08",
+      "description": "End of Week 3 range (Sep 02-08): Marine Microorganisms research activity."
+    },
+    {
+      "title": "Week 4 Assignment",
+      "due_date": "2026-09-15",
+      "description": "End of Week 4 range (Sep 09-15): Marine Plants and Algae laboratory observation."
+    },
+    {
+      "title": "Week 5 Assignment",
+      "due_date": "2026-09-22",
+      "description": "End of Week 5 range (Sep 16-22): Coral Reef Ecosystems environmental case study."
+    },
+    {
+      "title": "Week 6 Assignment",
+      "due_date": "2026-09-29",
+      "description": "End of Week 6 range (Sep 23-29): Marine Invertebrates group presentation."
+    },
+    {
+      "title": "Week 7 Assignment",
+      "due_date": "2026-10-06",
+      "description": "End of Week 7 range (Sep 30-Oct 06): Fish Biology practical assessment."
+    },
+    {
+      "title": "Week 8 Assignment",
+      "due_date": "2026-10-13",
+      "description": "End of Week 8 range (Oct 07-13): Marine Mammals documentary analysis."
+    },
+    {
+      "title": "Week 9 Assignment",
+      "due_date": "2026-10-20",
+      "description": "End of Week 9 range (Oct 14-20): Ocean Food Webs research workshop."
+    },
+    {
+      "title": "Week 10 Assignment",
+      "due_date": "2026-10-27",
+      "description": "End of Week 10 range (Oct 21-27): Marine Pollution classroom debate."
+    },
+    {
+      "title": "Week 11 Assignment",
+      "due_date": "2026-11-03",
+      "description": "End of Week 11 range (Oct 28-Nov 03): Climate Change and Oceans group discussion."
+    },
+    {
+      "title": "Week 12 Assignment",
+      "due_date": "2026-11-10",
+      "description": "End of Week 12 range (Nov 04-10): Marine Conservation project development."
+    },
+    {
+      "title": "Week 13 Assignment",
+      "due_date": "2026-11-17",
+      "description": "End of Week 13 range (Nov 11-17): Deep-Sea Ecosystems research presentations."
+    },
+    {
+      "title": "Week 14 Assignment",
+      "due_date": "2026-11-24",
+      "description": "End of Week 14 range (Nov 18-24): Student Research Presentations final project."
+    },
+    {
+      "title": "Final Examination",
+      "due_date": "2026-12-01",
+      "description": "End of Week 15 range (Nov 25-Dec 01): Final Review and Examination course review and final exam."
+    }
+  ]
+}

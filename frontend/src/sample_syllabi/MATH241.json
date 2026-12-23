@@ -1,0 +1,74 @@
+{
+  "deadlines": [
+    {
+      "title": "Homework 1",
+      "due_date": "2027-01-15",
+      "description": "End of Week 1 range (Jan 11-15): Vectors, Linear Combinations, Dot Products assignment."
+    },
+    {
+      "title": "Homework 2",
+      "due_date": "2027-01-22",
+      "description": "End of Week 2 range (Jan 18-22): Systems of Linear Equations assignment."
+    },
+    {
+      "title": "Homework 3 & Lab 1",
+      "due_date": "2027-01-29",
+      "description": "End of Week 3 range (Jan 25-29): Matrix Algebra, Inverses, LU Factorization."
+    },
+    {
+      "title": "Homework 4",
+      "due_date": "2027-02-05",
+      "description": "End of Week 4 range (Feb 1-5): Vector Spaces, Subspaces, Nullspace & Column Space."
+    },
+    {
+      "title": "Homework 5 & Midterm Exam I",
+      "due_date": "2027-02-12",
+      "description": "End of Week 5 range (Feb 8-12): Linear Independence, Basis, Dimension, Midterm Exam I."
+    },
+    {
+      "title": "Homework 6 & Lab 2",
+      "due_date": "2027-02-19",
+      "description": "End of Week 6 range (Feb 15-19): Orthogonality, Orthogonal Complements, Projections."
+    },
+    {
+      "title": "Homework 7",
+      "due_date": "2027-02-26",
+      "description": "End of Week 7 range (Feb 22-26): Least-Squares Approximations & Linear Regression."
+    },
+    {
+      "title": "Homework 8 & Lab 3",
+      "due_date": "2027-03-05",
+      "description": "End of Week 8 range (Mar 1-5): Orthonormal Bases, Gram-Schmidt Process, QR."
+    },
+    {
+      "title": "Homework 9",
+      "due_date": "2027-03-12",
+      "description": "End of Week 9 range (Mar 8-12): Determinants, Properties, Cofactor Expansion, Cramer's Rule."
+    },
+    {
+      "title": "Homework 10 & Midterm Exam II",
+      "due_date": "2027-03-19",
+      "description": "End of Week 10 range (Mar 15-19): Introduction to Eigenvalues & Eigenvectors, Midterm II."
+    },
+    {
+      "title": "Homework 11 & Lab 4",
+      "due_date": "2027-03-26",
+      "description": "End of Week 11 range (Mar 22-26): Diagonalization & Powers of Matrices."
+    },
+    {
+      "title": "Homework 12",
+      "due_date": "2027-04-02",
+      "description": "End of Week 12 range (Mar 29-Apr 2): Symmetric Matrices & Positive Definite Matrices."
+    },
+    {
+      "title": "Lab 5",
+      "due_date": "2027-04-09",
+      "description": "End of Week 13 range (Apr 5-9): Applications of Singular Value Decomposition (SVD)."
+    },
+    {
+      "title": "Comprehensive Final Exam",
+      "due_date": "2027-04-30",
+      "description": "End of Week 15 range (Apr 26-30): Comprehensive final exam during finals week."
+    }
+  ]
+}

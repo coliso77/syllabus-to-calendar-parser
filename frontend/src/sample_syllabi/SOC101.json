@@ -1,0 +1,19 @@
+{
+  "deadlines": [
+    {
+      "title": "Midterm Exam",
+      "due_date": "2027-03-05",
+      "description": "End of Week 8 range: Midterm Exam covering the slides up to this point in the semester."
+    },
+    {
+      "title": "Short Paper",
+      "due_date": "2027-04-09",
+      "description": "End of Week 13 range: 3 pages, double-spaced paper on anything vaguely sociological."
+    },
+    {
+      "title": "Final Exam",
+      "due_date": "2027-04-30",
+      "description": "End of Week 16 range: Final Exam, non-cumulative, multiple choice format."
+    }
+  ]
+}

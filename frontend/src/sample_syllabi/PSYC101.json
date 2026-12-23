@@ -1,0 +1,79 @@
+{
+  "deadlines": [
+    {
+      "title": "Syllabus Quiz",
+      "due_date": "2027-01-15",
+      "description": "End of Week 1 range (Jan 11-15): Complete the initial syllabus quiz on Canvas."
+    },
+    {
+      "title": "Chapter 2 Quiz",
+      "due_date": "2027-01-22",
+      "description": "End of Week 2 range (Jan 18-22): Online quiz covering Chapter 2 psychological methods."
+    },
+    {
+      "title": "Chapter 3 Quiz",
+      "due_date": "2027-01-29",
+      "description": "End of Week 3 range (Jan 25-29): Online quiz covering Chapter 3 biopsychology."
+    },
+    {
+      "title": "Exam 1 (Ch. 1–4)",
+      "due_date": "2027-02-05",
+      "description": "End of Week 4 range (Feb 1-5): Unit Exam 1 covering Chapters 1 through 4."
+    },
+    {
+      "title": "Chapter 5 Quiz",
+      "due_date": "2027-02-12",
+      "description": "End of Week 5 range (Feb 8-12): Online quiz covering Chapter 5 sensation and perception."
+    },
+    {
+      "title": "Reflection Paper 1 Due",
+      "due_date": "2027-02-19",
+      "description": "End of Week 6 range (Feb 15-19): First reflection paper connecting concepts to real-world experiences."
+    },
+    {
+      "title": "Chapter 7 Quiz",
+      "due_date": "2027-02-26",
+      "description": "End of Week 7 range (Feb 22-26): Online quiz covering Chapter 7 thinking and intelligence."
+    },
+    {
+      "title": "Exam 2 (Ch. 5–8)",
+      "due_date": "2027-03-05",
+      "description": "End of Week 8 range (Mar 1-5): Unit Exam 2 covering Chapters 5 through 8."
+    },
+    {
+      "title": "Chapter 9 Quiz",
+      "due_date": "2027-03-19",
+      "description": "End of Week 10 range (Mar 15-19): Online quiz covering Chapter 9 lifespan development."
+    },
+    {
+      "title": "Chapter 10 Quiz",
+      "due_date": "2027-03-26",
+      "description": "End of Week 11 range (Mar 22-26): Online quiz covering Chapter 10 emotion and motivation."
+    },
+    {
+      "title": "Reflection Paper 2 Due",
+      "due_date": "2027-04-02",
+      "description": "End of Week 12 range (Mar 29-Apr 2): Second reflection paper due for the semester."
+    },
+    {
+      "title": "Exam 3 (Ch. 9–12)",
+      "due_date": "2027-04-09",
+      "description": "End of Week 13 range (Apr 5-9): Unit Exam 3 covering Chapters 9 through 12."
+    },
+    {
+      "title": "Chapter 15 Quiz",
+      "due_date": "2027-04-16",
+      "description": "End of Week 14 range (Apr 12-16): Online quiz covering Chapter 15 psychological disorders."
+    },
+    {
+      "title": "Chapter 16 Quiz",
+      "due_date": "2027-04-23",
+      "description": "End of Week 15 range (Apr 19-23): Online quiz covering Chapter 16 therapy and treatment."
+    },
+    {
+      "title": "Cumulative Final Exam",
+      "due_date": "2027-04-30",
+      "description": "End of Finals Week (Apr 26-30): Comprehensive final exam covering all chapters from the semester."
+    }
+  ]
+}

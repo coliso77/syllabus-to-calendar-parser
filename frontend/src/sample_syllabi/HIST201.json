@@ -1,0 +1,24 @@
+{
+  "deadlines": [
+    {
+      "title": "Primary Source Analysis Paper",
+      "due_date": "2026-09-25",
+      "description": "End of Week 6 range: A 1,500-word analytical essay comparing two pre-1750 primary sources."
+    },
+    {
+      "title": "Midterm Examination",
+      "due_date": "2026-10-09",
+      "description": "End of Week 8 range: In-class bluebook exam covering Units I-II with term IDs and synthetic essay."
+    },
+    {
+      "title": "Historiographical Research Essay",
+      "due_date": "2026-11-20",
+      "description": "End of Week 14 range: A 2,500-word research paper with scholarly articles and primary sources."
+    },
+    {
+      "title": "Cumulative Final Exam",
+      "due_date": "2026-12-14",
+      "description": "Comprehensive exam scheduled during the University Final Exam period on December 14, 2026."
+    }
+  ]
+}

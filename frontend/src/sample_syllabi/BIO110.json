@@ -1,0 +1,19 @@
+{
+  "deadlines": [
+    {
+      "title": "Exam 1",
+      "due_date": "2027-02-12",
+      "description": "End of Week 5 range (Feb 8-12): Exam 1 covering Module 2 topics."
+    },
+    {
+      "title": "Exam 2",
+      "due_date": "2027-03-19",
+      "description": "End of Week 10 range (Mar 15-19): Exam 2 covering Molecular Genetics."
+    },
+    {
+      "title": "Exam 3 and Lab Practical",
+      "due_date": "2027-04-16",
+      "description": "End of Week 14 range (Apr 12-16): Exam 3 and Lab Practical milestone."
+    }
+  ]
+}

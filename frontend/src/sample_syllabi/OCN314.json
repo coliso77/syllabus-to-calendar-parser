@@ -1,0 +1,79 @@
+{
+  "deadlines": [
+    {
+      "title": "Academic Integrity Quiz",
+      "due_date": "2027-01-15",
+      "description": "End of Week 1 range (Jan 11-15): Academic Integrity Quiz."
+    },
+    {
+      "title": "Lab 1 Report",
+      "due_date": "2027-01-22",
+      "description": "End of Week 2 range (Jan 18-22): Lab 1 Report."
+    },
+    {
+      "title": "Lab 2 Report",
+      "due_date": "2027-01-29",
+      "description": "End of Week 3 range (Jan 25-29): Lab 2 Report."
+    },
+    {
+      "title": "Lab 3 Report",
+      "due_date": "2027-02-05",
+      "description": "End of Week 4 range (Feb 01-05): Lab 3 Report."
+    },
+    {
+      "title": "Lab 4 Report",
+      "due_date": "2027-02-12",
+      "description": "End of Week 5 range (Feb 08-12): Lab 4 Report."
+    },
+    {
+      "title": "Lab 5 Report and Project Proposal Outline",
+      "due_date": "2027-02-19",
+      "description": "End of Week 6 range (Feb 15-19): Lab 5 Report and Project Proposal Outline."
+    },
+    {
+      "title": "Lab 6 Report",
+      "due_date": "2027-02-26",
+      "description": "End of Week 7 range (Feb 22-26): Lab 6 Report."
+    },
+    {
+      "title": "Lab 7 Report",
+      "due_date": "2027-03-05",
+      "description": "End of Week 8 range (Mar 01-05): Lab 7 Report."
+    },
+    {
+      "title": "Field Safety Waiver",
+      "due_date": "2027-03-12",
+      "description": "End of Week 9 range (Mar 08-12): Field Safety Waiver."
+    },
+    {
+      "title": "Lab 8 Report",
+      "due_date": "2027-03-19",
+      "description": "End of Week 10 range (Mar 15-19): Lab 8 Report."
+    },
+    {
+      "title": "Field Logbook Check",
+      "due_date": "2027-03-26",
+      "description": "End of Week 11 range (Mar 22-26): Field Logbook Check."
+    },
+    {
+      "title": "Lab 9 Report",
+      "due_date": "2027-04-02",
+      "description": "End of Week 12 range (Mar 29-Apr 02): Lab 9 Report."
+    },
+    {
+      "title": "Lab 10 Report",
+      "due_date": "2027-04-09",
+      "description": "End of Week 13 range (Apr 05-09): Lab 10 Report."
+    },
+    {
+      "title": "Draft Project Report",
+      "due_date": "2027-04-16",
+      "description": "End of Week 14 range (Apr 12-16): Draft Project Report."
+    },
+    {
+      "title": "Final Project Report",
+      "due_date": "2027-04-23",
+      "description": "End of Week 15 range (Apr 19-23): Final Project Report."
+    }
+  ]
+}

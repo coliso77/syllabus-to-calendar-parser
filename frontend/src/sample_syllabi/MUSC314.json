@@ -1,0 +1,49 @@
+{
+  "deadlines": [
+    {
+      "title": "Soundwalk Journal #1",
+      "due_date": "2027-01-28",
+      "description": "End of Week 2 range (Jan 26-28): Soundwalk Journal #1 due on World Soundscape Project topics."
+    },
+    {
+      "title": "Soundwalk Journal #2",
+      "due_date": "2027-02-18",
+      "description": "End of Week 5 range (Feb 16-18): Soundwalk Journal #2 due on ethics of field recording."
+    },
+    {
+      "title": "Soundwalk Journal #3",
+      "due_date": "2027-02-25",
+      "description": "End of Week 6 range (Feb 23-25): Soundwalk Journal #3 due on audio editing basics."
+    },
+    {
+      "title": "Neighborhood Soundmark Maps",
+      "due_date": "2027-03-11",
+      "description": "End of Week 8 range (Mar 9-11): Midterm presentations on neighborhood soundmark maps."
+    },
+    {
+      "title": "Soundwalk Journal #4",
+      "due_date": "2027-03-25",
+      "description": "End of Week 10 range (Mar 23-25): Soundwalk Journal #4 due on acoustic gentrification."
+    },
+    {
+      "title": "Noise Policy Case Study",
+      "due_date": "2027-04-01",
+      "description": "End of Week 11 range (Mar 30-Apr 1): Noise Policy Case Study assignment submission."
+    },
+    {
+      "title": "Soundwalk Journal #5",
+      "due_date": "2027-04-08",
+      "description": "End of Week 12 range (Apr 6-8): Soundwalk Journal #5 due on architectural acoustics."
+    },
+    {
+      "title": "Soundwalk Journal #6",
+      "due_date": "2027-04-22",
+      "description": "End of Week 14 range (Apr 20-22): Soundwalk Journal #6 due following peer feedback workshops."
+    },
+    {
+      "title": "Final Project Portfolio",
+      "due_date": "2027-05-06",
+      "description": "Finals Week: Final Project Portfolio and Artist Statement due by 5:00 PM via course portal."
+    }
+  ]
+}
