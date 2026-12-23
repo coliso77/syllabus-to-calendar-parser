@@ -12,6 +12,7 @@ import SampleSelector from "@/components/SampleSelector";
 import SamplePopup from "@/components/SamplePopup";
 import { parseSyllabus, downloadIcs, serverReady } from "@/lib/api";
 import type { Syllabus, LoadingState } from "@/lib/types";
+import { sampleSyllabi } from "@/src/sample_syllabi/index";
 
 export default function Home() {
   const [syllabus, setSyllabus] = useState<Syllabus | null>(null);
@@ -149,7 +150,7 @@ export default function Home() {
       <SamplePopup 
         isOpen={sampleSelectorOpen}
         onClose={closeSamplePopup}
-        options={["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]}
+        options={sampleSyllabi.map((syllabus) => syllabus.label)}
         onSelect={function() {}}
       />
     </div>
