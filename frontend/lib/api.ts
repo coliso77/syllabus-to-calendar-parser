@@ -2,9 +2,20 @@ import type { Deadline, Syllabus } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-if (typeof window !== "undefined") {
-  fetch(`${API_URL}/health`).catch(() => {});
+async function wakeServer(): Promise<boolean> {
+  while (true) {
+    try {
+      const res = await fetch(`${API_URL}/health`, {
+        signal: AbortSignal.timeout(8000),
+      });
+
+      if (res.ok) return true;
+    } catch {}
+
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+  }
 }
+export const serverReady: Promise<boolean> = typeof window !== undefined ? wakeServer() : Promise.resolve(false)
 
 async function errorMessage(res: Response, fallback: string): Promise<string> {
   try {

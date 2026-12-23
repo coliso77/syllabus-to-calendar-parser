@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import UploadButton from "@/components/UploadButton";
 import DownloadButton from "@/components/DownloadButton";
 import DeadlineList from "@/components/DeadlineList";
 import ClassStartSelector from "@/components/ClassStartSelector";
-import { parseSyllabus, downloadIcs } from "@/lib/api";
+import ServerWaking from "@/components/ServerWaking";
+import { parseSyllabus, downloadIcs, serverReady } from "@/lib/api";
 import type { Syllabus, LoadingState } from "@/lib/types";
 
 export default function Home() {
@@ -16,6 +17,9 @@ export default function Home() {
   const [loading, setLoading] = useState<LoadingState>(null);
   const [error, setError] = useState<string | null>(null);
   const [startDate, setStartDate] = useState("");
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {serverReady.then((ready) => setIsReady(ready));}, []);
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newDate = e.target.value;
@@ -111,6 +115,8 @@ export default function Home() {
             onDownload={handleDownload}
           />
         </div>
+
+        <ServerWaking isReady={isReady} />
 
         {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
 
