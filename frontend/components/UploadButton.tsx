@@ -29,7 +29,7 @@ export default function UploadButton({ loading, onFileSelected }: Props) {
         type="button"
         onClick={() => fileInputRef.current?.click()}
         disabled={loading != null}
-        className="whitespace-nowrap rounded bg-blue-600 px-4 py-2 text-white transition-all duration-500 ease-out hover:bg-blue-700 disabled:bg-gray-400"
+        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading == "uploading" ? "Uploading..." : "Upload Syllabus"}
       </button>

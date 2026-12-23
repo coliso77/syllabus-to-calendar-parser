@@ -8,6 +8,8 @@ import DownloadButton from "@/components/DownloadButton";
 import DeadlineList from "@/components/DeadlineList";
 import ClassStartSelector from "@/components/ClassStartSelector";
 import ServerWaking from "@/components/ServerWaking";
+import SampleSelector from "@/components/SampleSelector";
+import SamplePopup from "@/components/SamplePopup";
 import { parseSyllabus, downloadIcs, serverReady } from "@/lib/api";
 import type { Syllabus, LoadingState } from "@/lib/types";
 
@@ -18,6 +20,7 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null);
   const [startDate, setStartDate] = useState("");
   const [isReady, setIsReady] = useState(false);
+  const [sampleSelectorOpen, setSampleSelectorOpen] = useState(false);
 
   useEffect(() => {serverReady.then((ready) => setIsReady(ready));}, []);
 
@@ -95,6 +98,13 @@ export default function Home() {
     }
   };
 
+  const openSamplePopup = () => {
+    setSampleSelectorOpen(true);
+  };
+  const closeSamplePopup = () => {
+    setSampleSelectorOpen(false);
+  };
+
   return (
     <div className="flex min-h-screen flex-col justify-between p-8">
       <Header />
@@ -116,6 +126,10 @@ export default function Home() {
           />
         </div>
 
+        <p className="text-sm text-gray-500">&lt;or&gt;</p>
+
+        <SampleSelector onClick={openSamplePopup}/>
+
         <ServerWaking isReady={isReady} />
 
         {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
@@ -131,6 +145,13 @@ export default function Home() {
       </main>
 
       <Footer />
+
+      <SamplePopup 
+        isOpen={sampleSelectorOpen}
+        onClose={closeSamplePopup}
+        options={["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]}
+        onSelect={function() {}}
+      />
     </div>
   );
 }

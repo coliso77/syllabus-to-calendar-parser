@@ -34,7 +34,7 @@ export default function DownloadButton({
         <button
           type="submit"
           disabled={disabled}
-          className="whitespace-nowrap rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:bg-gray-400"
+          className="whitespace-nowrap rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading == "downloading" ? "Downloading..." : `Download (${count})`}
         </button>
