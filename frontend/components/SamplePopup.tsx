@@ -30,63 +30,71 @@ export default function SelectPopupCard({
     }
   };
 
-  return (
+return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-xl border border-gray-800 bg-gray-900 p-6 text-gray-100 shadow-2xl"
+        className="w-full max-w-xl rounded-lg border border-gray-700 bg-gray-900/95 p-4 text-gray-100 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-          <h2 className="text-lg font-semibold">Select Sample Syllabus</h2>
+        <div className="mb-3 flex items-center justify-between border-b border-gray-700 pb-2">
+          <span className="text-sm font-medium text-gray-200">
+            Select Sample Syllabus
+          </span>
           <button
+            type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-gray-400 hover:bg-gray-800 hover:text-gray-200"
+            className="rounded-md px-1.5 py-0.5 text-xs font-medium text-gray-400 transition-colors hover:bg-gray-800/70 hover:text-gray-200"
             aria-label="Close modal"
           >
             ✕
           </button>
         </div>
 
-        <div className="mt-4 max-h-64 space-y-2 overflow-y-auto pr-1">
-          {options.map((option, index) => {
-            const isSelected = tempSelectedId === index;
+        {options.length === 0 ? (
+          <p className="py-4 text-center text-sm text-gray-400">
+            No sample syllabi available.
+          </p>
+        ) : (
+          <ul className="max-h-80 space-y-2 overflow-y-auto pr-1">
+            {options.map((option, index) => {
+              const isSelected = tempSelectedId === index;
 
-            return (
-              <button
-                key={index}
-                type="button"
-                onClick={() => setTempSelectedId(index)}
-                className={`flex w-full items-center justify-between rounded-lg border p-3 text-left transition ${
-                  isSelected
-                    ? "border-blue-500 bg-blue-500/10 text-white"
-                    : "border-gray-800 bg-gray-950/50 text-gray-300 hover:border-gray-700 hover:bg-gray-800/60"
-                }`}
-              >
-                <div className="font-medium">{option}</div>
+              return (
+                <li key={index}>
+                  <label
+                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-md p-2 transition-colors ${
+                      isSelected
+                        ? "bg-blue-500/15 text-white ring-1 ring-blue-500/60"
+                        : "text-gray-200 hover:bg-gray-800/70"
+                    }`}
+                  >
+                    <div className="flex flex-1 items-center gap-3">
+                      <input
+                        type="radio"
+                        name="sample-syllabus"
+                        checked={isSelected}
+                        onChange={() => setTempSelectedId(index)}
+                        className="h-4 w-4 border-gray-600 bg-gray-800 text-blue-600 focus:ring-blue-500"
+                      />
+                      <span className="text-sm font-medium text-gray-100">
+                        {option}
+                      </span>
+                    </div>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
-                {/* Custom Radio Circle */}
-                <div
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                    isSelected ? "border-blue-500" : "border-gray-600"
-                  }`}
-                >
-                  {isSelected && (
-                    <div className="h-2.5 w-2.5 rounded-full bg-blue-500" />
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 flex justify-end gap-3 border-t border-gray-800 pt-4">
+        <div className="mt-4 flex justify-end gap-2 border-t border-gray-700 pt-3">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700"
+            className="rounded-md border border-gray-700 bg-gray-900/50 px-3 py-1.5 text-xs font-medium text-gray-300 transition-colors hover:bg-gray-800/70 hover:text-gray-100"
           >
             Cancel
           </button>
@@ -94,7 +102,7 @@ export default function SelectPopupCard({
             type="button"
             disabled={tempSelectedId === null}
             onClick={handleConfirm}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Confirm
           </button>
